@@ -103,7 +103,8 @@ public class OkapiResourceTest {
                                 16.00 scalefont setfont 0 0 moveto 101.00 4.00 translate 0.00 rotate 0 0 moveto (123456789) stringwidth
                                 pop
                                 -2 div 0 rmoveto (123456789) show
-                                setmatrix showpage
+                                setmatrix
+                                showpage
                                 """));
     }
 
