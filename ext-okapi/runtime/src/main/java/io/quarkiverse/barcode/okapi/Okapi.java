@@ -251,7 +251,7 @@ public class Okapi {
      */
     public static byte[] generateBarcodeSvg(Symbol symbol, double magnification) {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        SvgRenderer renderer = new SvgRenderer(out, magnification, Color.WHITE, Color.BLACK, true);
+        SvgRenderer renderer = new SvgRenderer(out, magnification, Color.WHITE, Color.BLACK, true, 0);
         try {
             renderer.render(symbol);
         } catch (IOException e) {
@@ -279,7 +279,7 @@ public class Okapi {
      */
     public static byte[] generateBarcodePostscript(Symbol symbol, double magnification) {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        PostScriptRenderer renderer = new PostScriptRenderer(out, magnification, Color.WHITE, Color.BLACK);
+        PostScriptRenderer renderer = new PostScriptRenderer(out, magnification, Color.WHITE, Color.BLACK, 0);
         try {
             renderer.render(symbol);
         } catch (IOException e) {
@@ -312,7 +312,7 @@ public class Okapi {
     public static BufferedImage generateBarcodePng(Symbol symbol, int width, int height, double magnification) {
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_BYTE_GRAY);
         Graphics2D g2d = image.createGraphics();
-        Java2DRenderer renderer = new Java2DRenderer(g2d, magnification, Color.WHITE, Color.BLACK);
+        Java2DRenderer renderer = new Java2DRenderer(g2d, magnification, Color.WHITE, Color.BLACK, 0);
         renderer.render(symbol);
         g2d.dispose();
         return image;
